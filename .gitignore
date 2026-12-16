@@ -10,8 +10,9 @@ __pycache__/
 results/*
 !results/readme.txt
 
-# Reference releases supplied by the CarveFungi authors and NOT redistributed here.
-# Install them into data/reactionDatabase/ to use them (see bin/carvefungi_paths.py).
+# Release-3.8 reference files. These are public upstream content (added in 5906a0d) but
+# postdate this branch's base commit fd4e100. Ignored so that a local copy dropped into
+# data/reactionDatabase/ is not committed back on this branch; see README.md to fetch them.
 data/reactionDatabase/universal_v3.8.csv
 data/reactionDatabase/bigModelv3.8b.sbml
 data/reactionDatabase/NameMappingFinalv5.csv

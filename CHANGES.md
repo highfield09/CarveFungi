@@ -59,8 +59,22 @@ Five patterns such as `'UF\d{5}'` were written as plain strings, which Python 3.
 `SyntaxWarning: invalid escape sequence '\d'`. They are now raw strings. One also had an
 unescaped `.` where a literal dot was meant (`-M-\d+.\d+` to `-M-\d+\.\d+`).
 
-## Not included here
+## Reference data
 
 The 3.8 reference files (`universal_v3.8.csv`, `bigModelv3.8b.sbml`, `NameMappingFinalv5.csv`)
-come from the CarveFungi authors and are **not** redistributed in this fork. Install them into
-`data/reactionDatabase/` to run against 3.8.
+are **public upstream content**, added in `5906a0d`. They are absent from this branch only
+because its base commit `fd4e100` predates them, and `.gitignore` excludes them so a local copy
+is not committed back by accident. Fetch them from upstream with `git show 5906a0d:<path>` (see
+README.md); `bin/carvefungi_paths.py` then finds them automatically.
+
+## How this compares with current upstream `main`
+
+This branch is cut from `fd4e100`, four commits behind `main` (`51834cb`). Upstream made some of
+the same fixes in between: `51834cb` already uses `BIOMASS_C`, already reads the compound-id
+column as `IDs`, and already parameterises the reference paths through a `data_path` variable. It
+also renamed `CreateModelEggNogPool.py` to `CreateMetabolicModel.py` and replaced the compartment
+predictor.
+
+So sections 3 and 4 above, and much of 2, are differences against `fd4e100` but **not** against
+current `main`. Against `main` the real differences are the SCIP backend (section 1), the headless
+driver, and release auto-detection. Rebase onto `51834cb` before proposing anything upstream.
