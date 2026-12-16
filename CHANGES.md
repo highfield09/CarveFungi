@@ -77,4 +77,8 @@ predictor.
 
 So sections 3 and 4 above, and much of 2, are differences against `fd4e100` but **not** against
 current `main`. Against `main` the real differences are the SCIP backend (section 1), the headless
-driver, and release auto-detection. Rebase onto `51834cb` before proposing anything upstream.
+driver, and release auto-detection.
+
+This branch stays on `fd4e100` on purpose, so the models remain traceable to the code that built
+them. To propose the SCIP work upstream, cut a fresh branch from `51834cb` and port it there
+rather than rebasing this one.

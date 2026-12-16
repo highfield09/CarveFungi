@@ -67,8 +67,17 @@ renamed `CreateModelEggNogPool.py` to `CreateMetabolicModel.py` and replaced the
 predictor (`compartment_prediction.py` plus a bundled Keras model).
 
 **Against current `main`, the genuine differences are the SCIP backend, the headless driver and
-the release auto-detection.** Rebasing onto `51834cb` would reduce the diff to those, and is worth
-doing before proposing anything upstream.
+the release auto-detection.**
+
+This branch is deliberately **not** rebased onto `51834cb`. It is the record of what actually
+produced our models — `fd4e100`-era code run against release-3.8 data — and rebasing would rewrite
+it into a history that never ran. Keeping the base where it is means anyone can trace a model back
+to the exact code that built it.
+
+The consequence to be aware of: a diff of this branch against `main` will show the biomass-id,
+compound-column and path changes as though they were ours to make, when `51834cb` already has its
+own versions of all three. If this work is ever proposed upstream, the right move is a fresh
+branch cut from `51834cb` carrying just the SCIP backend — not a rebase of this one.
 
 ## Reference data
 
