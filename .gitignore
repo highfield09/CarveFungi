@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Editor / notebook scratch
+.vscode/
+.ipynb_checkpoints/
+
+# Reconstruction outputs: per-run, large, not source
+results/*
+!results/readme.txt
+
+# Reference releases supplied by the CarveFungi authors and NOT redistributed here.
+# Install them into data/reactionDatabase/ to use them (see bin/carvefungi_paths.py).
+data/reactionDatabase/universal_v3.8.csv
+data/reactionDatabase/bigModelv3.8b.sbml
+data/reactionDatabase/NameMappingFinalv5.csv
+
+# Per-isolate annotation inputs (genome-specific, not part of the tool)
+data/annotations/functional/*.emapper.annotations
+data/annotations/localization/*.loc_pred
+!data/annotations/**/readme.txt
+!data/annotations/functional/Saccharomyces_cerevisiae_s288c_sgd_nog.emapper.annotations
+!data/annotations/localization/*NEWnog.emapper.annotations.loc_pred
+
+# Local backups
+*.orig_backup
+*.pre_biomass_c
+*.before_SCIP_retry.*

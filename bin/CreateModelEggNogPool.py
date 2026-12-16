@@ -8,6 +8,7 @@ import statistics
 import sys
 import os
 from cobra import Model, Reaction, Metabolite
+from carvefungi_paths import biomass_id, compound_id_column, ref_paths
 
 
 def add_missing_reactions(name, model, universalModel):
@@ -58,9 +59,10 @@ def add_missing_reactions(name, model, universalModel):
 
 
     # Fixing Biomass
-    biomass = universalModel.reactions.get_by_id("BIOMASS")
-    model.remove_reactions(["BIOMASS"])
-    reaction = Reaction('BIOMASS')
+    bm = biomass_id(universalModel.reactions)
+    biomass = universalModel.reactions.get_by_id(bm)
+    model.remove_reactions([bm])
+    reaction = Reaction(bm)
     reaction.name = 'BIOMASS - artificial'
     reaction.lower_bound = 0.
     reaction.upper_bound = 1000.
@@ -121,7 +123,7 @@ def add_missing_reactions(name, model, universalModel):
             new_biomass[met]=60.0
     reaction.add_metabolites(new_biomass)
     model.add_reactions([reaction])
-    model.objective="BIOMASS"
+    model.objective = biomass_id(model.reactions)
     '''
     #Adding Complex I
     if "accharomyces" in name or "andida_glabrata" in name or "lyveromyces" in name or "shbya" in name or "chizosaccharomyces" in name:
@@ -230,23 +232,23 @@ def annotate(fungi_id, doc, universal, compounds_mapping, objective):
         spID = compound.getId()
         spID = spID[2:len(spID) - 2]
         spID = spID + '_c'
-        sel = compounds_mapping[compounds_mapping['id'] == str(spID)]
+        sel = compounds_mapping[compounds_mapping[compound_id_column()] == str(spID)]
         if len(sel) == 0:
             spID = spID[0:len(spID) - 2]
             spID = spID + '_x'
-            sel = compounds_mapping[compounds_mapping['id'] == str(spID)]
+            sel = compounds_mapping[compounds_mapping[compound_id_column()] == str(spID)]
             if len(sel) == 0:
                 spID = spID[0:len(spID) - 2]
                 spID = spID + '_r'
-                sel = compounds_mapping[compounds_mapping['id'] == str(spID)]
+                sel = compounds_mapping[compounds_mapping[compound_id_column()] == str(spID)]
                 if len(sel) == 0:
                     spID = spID[0:len(spID) - 2]
                     spID = spID + '_m'
-                    sel = compounds_mapping[compounds_mapping['id'] == str(spID)]
+                    sel = compounds_mapping[compounds_mapping[compound_id_column()] == str(spID)]
                     if len(sel) == 0:
                         spID = spID[0:len(spID) - 2]
                         spID = spID + '_e'
-                        sel = compounds_mapping[compounds_mapping['id'] == str(spID)]
+                        sel = compounds_mapping[compounds_mapping[compound_id_column()] == str(spID)]
                         if len(sel) == 0:
                             print(spID)
         compound.setMetaId(compound.getId())
@@ -469,9 +471,7 @@ def carveFungi_pipeline(fungi_id="test", eggnog_file=None,  compartment_file=Non
     :param compartment_file: Path to the protein localization prediction.
 
     """
-    universal_model_path = '../data/reactionDatabase/bigModelv2.21b.sbml'
-    universal_csv_path = '../data/reactionDatabase/universal_v2.21.csv'
-    compounds_information_path = '../data/reactionDatabase/NameMappingFinalv3.csv'
+    universal_model_path, universal_csv_path, compounds_information_path = ref_paths()
 
     if not os.path.isfile(compartment_file):
         sys.exit("Compartment file missing")
@@ -504,7 +504,7 @@ def carveFungi_pipeline(fungi_id="test", eggnog_file=None,  compartment_file=Non
         objective=[]
         reconstructed_models = []
         for m in M_models:
-            objective.append(re.search("-M-\d+.\d+", m).group(0).replace("-M-",""))
+            objective.append(re.search(r"-M-\d+\.\d+", m).group(0).replace("-M-",""))
             reconstructed_models.append(cobra.io.read_sbml_model("../results/"+m))
 
         objective= np.mean(np.array(objective))

@@ -6,8 +6,9 @@ import cobra
 import warnings
 import re
 
-universal_model_path = '../data/reactionDatabase/bigModelv2.21b.sbml'
-universal_csv_path = '../data/reactionDatabase/universal_v2.21.csv'
+from carvefungi_paths import ref_paths
+
+universal_model_path, universal_csv_path, _ = ref_paths()
 
 VERY_SMALL_NUMBER_NEG = -0.000000000001
 VERY_SMALL_NUMBER = 0.00000000001
@@ -243,7 +244,7 @@ def scoring_compartments(compartment_file, universal, ecs_to_genes_dictionary, f
     for reaction in model.reactions:
         if reaction.id.endswith('_E'):
             continue
-        id = re.search('UF\d{5}', reaction.id)
+        id = re.search(r'UF\d{5}', reaction.id)
         try:
             id = id.group(0)
         except:
@@ -271,7 +272,7 @@ def scoring_compartments(compartment_file, universal, ecs_to_genes_dictionary, f
         if len(comp) == 1:
             if reaction.id.startswith('EX'):
                 continue
-            name2 = re.search('UF\d{5}', reaction.id)
+            name2 = re.search(r'UF\d{5}', reaction.id)
             try:
                 name2 = name2.group(0)
             except:
@@ -307,7 +308,7 @@ def scoring_compartments(compartment_file, universal, ecs_to_genes_dictionary, f
     real_ids = []
     ids = final_scores.keys()
     for id in ids:
-        name = re.search('UF\d{5}', id)
+        name = re.search(r'UF\d{5}', id)
         try:
             name = name.group(0)
         except:
@@ -356,7 +357,7 @@ def scoring_compartments(compartment_file, universal, ecs_to_genes_dictionary, f
     path = []
     annotation = pd.DataFrame()
     for key, val in final_scores_with_compartments.items():
-        id = re.search('UF\d{5}', key)
+        id = re.search(r'UF\d{5}', key)
         try:
             id = id.group(0)
             sel = universal[universal['IDs'].str.contains(id)]
